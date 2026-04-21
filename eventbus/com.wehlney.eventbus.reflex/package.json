@@ -1,0 +1,15 @@
+{
+  "name": "com.wehlney.eventbus.reflex",
+  "version": "0.1.0",
+  "displayName": "Wehlney EventBus Reflex Adapter",
+  "description": "Reflex registration helpers for Wehlney EventBus and its PurrNet extension.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.wehlney.eventbus": "0.1.0",
+    "com.wehlney.eventbus.purrnet": "0.1.0",
+    "com.gustavopsantos.reflex": "14.1.0"
+  },
+  "author": {
+    "name": "Wehlney"
+  }
+}

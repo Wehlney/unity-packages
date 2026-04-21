@@ -1,0 +1,19 @@
+{
+    "name": "Wehlney.EventBus.Reflex",
+    "rootNamespace": "Wehlney.EventBus.Reflex",
+    "references": [
+        "Wehlney.EventBus",
+        "Wehlney.EventBus.PurrNet",
+        "Reflex",
+        "PurrNet.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

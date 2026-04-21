@@ -1,0 +1,23 @@
+{
+    "name": "Wehlney.EventBus.PurrNet.Tests",
+    "rootNamespace": "",
+    "references": [
+        "Wehlney.EventBus",
+        "Wehlney.EventBus.PurrNet",
+        "PurrNet.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

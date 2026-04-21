@@ -1,0 +1,14 @@
+{
+  "name": "com.wehlney.eventbus.purrnet",
+  "version": "0.1.0",
+  "displayName": "Wehlney EventBus PurrNet Extension",
+  "description": "PurrNet network-event sharing extensions for Wehlney EventBus.",
+  "unity": "6000.0",
+  "dependencies": {
+    "com.wehlney.eventbus": "0.1.0",
+    "dev.purrnet.purrnet": "1.18.1-beta.12"
+  },
+  "author": {
+    "name": "Wehlney"
+  }
+}
