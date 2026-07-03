@@ -1,5 +1,3 @@
-// File: PurrNetPubSubBindings.cs
-
 using Wehlney.EventBus;
 using Wehlney.EventBus.PurrNet;
 using PurrNet.Packing;

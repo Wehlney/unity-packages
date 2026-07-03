@@ -77,10 +77,6 @@ namespace Wehlney.EventBus
                 bucket.Remove(token.Index, token.Version);
         }
 
-        // ----------------------------
-        // Helpers
-        // ----------------------------
-
         private HandlerBucket GetOrCreateBucket(Type key)
         {
             if (_buckets.TryGetValue(key, out var bucket))
