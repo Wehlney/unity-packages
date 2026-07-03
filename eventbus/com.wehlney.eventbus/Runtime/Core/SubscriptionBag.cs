@@ -4,8 +4,7 @@ using System.Collections.Generic;
 namespace Wehlney.EventBus
 {
     /// <summary>
-    /// holds SubscriptionTokens central.
-    /// No IDisposable-Interfaces -> No Boxing.
+    /// Owns subscription tokens without storing them as IDisposable, avoiding boxing on dispose.
     /// </summary>
     public sealed class SubscriptionBag : IDisposable
     {

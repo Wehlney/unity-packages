@@ -1,13 +1,3 @@
-// File: PubSubBindings.cs
-//
-// Provides DI registration helpers for the PubSub system.
-// 
-// Design rules enforced here:
-// - Concrete event types may be registered for full PubSub (Publisher + Subscriber).
-// - Interfaces may ONLY be registered as Subscriber.
-// - Publishing interface types is explicitly forbidden.
-//
-
 using System;
 using Wehlney.EventBus;
 using Reflex.Core;
@@ -19,22 +9,18 @@ namespace Wehlney.EventBus.Reflex
     {
         /// <summary>
         /// Registers both <see cref="Publisher{T}"/> and <see cref="Subscriber{T}"/> for a concrete event type.
-        /// 
-        /// Interfaces are NOT allowed here.
-        /// This enforces the architectural rule that only concrete event types may be published.
         /// </summary>
-        /// <typeparam name="T">
-        /// The concrete event type to register.
-        /// Must NOT be an interface.
-        /// </typeparam>
+        /// <remarks>
+        /// Interfaces are not allowed here. Publishable events must be concrete event records,
+        /// while interfaces are subscriber-only routes.
+        /// </remarks>
+        /// <typeparam name="T">The concrete event type to register.</typeparam>
         /// <param name="builder">The DI container builder.</param>
         /// <param name="sticky">
         /// Enables sticky behavior for this event type.
-        /// If enabled, the last published value will be replayed to new subscribers.
+        /// If enabled, the last published value is replayed to new subscribers.
         /// </param>
-        /// <exception cref="InvalidOperationException">
-        /// Thrown if T is an interface.
-        /// </exception>
+        /// <exception cref="InvalidOperationException">Thrown if T is an interface.</exception>
         public static PubSubRegistration<T> RegisterPubSub<T>(this ContainerBuilder builder, bool sticky = false)
             where T : IBaseEvent
         {
@@ -51,20 +37,15 @@ namespace Wehlney.EventBus.Reflex
 
         /// <summary>
         /// Registers a <see cref="Subscriber{T}"/> only.
-        /// 
-        /// This method is intended for:
-        /// - Marker interfaces (e.g. IFailureEvent)
-        /// - Cross-cutting contracts
-        /// - Base event abstractions
-        /// 
-        /// Both interfaces and concrete types are allowed.
         /// </summary>
-        /// <typeparam name="T">
-        /// The event type or interface to subscribe to.
-        /// </typeparam>
+        /// <remarks>
+        /// Use this for marker interfaces, cross-cutting event contracts, and base event
+        /// abstractions. Both interfaces and concrete event types are valid subscriber routes.
+        /// </remarks>
+        /// <typeparam name="T">The event type or interface to subscribe to.</typeparam>
         /// <param name="builder">The DI container builder.</param>
         /// <param name="sticky">
-        /// Enables sticky behavior for this event type.
+        /// Enables sticky replay for this subscriber route.
         /// </param>
         public static void RegisterSubscriber<T>(this ContainerBuilder builder, bool sticky = false)
             where T : IEventMarker
@@ -79,21 +60,17 @@ namespace Wehlney.EventBus.Reflex
 
         /// <summary>
         /// Registers a <see cref="Publisher{T}"/> only.
-        /// 
-        /// Interfaces are NOT allowed.
-        /// Publishing must always occur through concrete event types.
         /// </summary>
-        /// <typeparam name="T">
-        /// The concrete event type to publish.
-        /// Must NOT be an interface.
-        /// </typeparam>
+        /// <remarks>
+        /// Interfaces are not allowed. Publishing must happen through concrete event records so
+        /// routing can dispatch to the concrete type and any registered subscriber interfaces.
+        /// </remarks>
+        /// <typeparam name="T">The concrete event type to publish.</typeparam>
         /// <param name="builder">The DI container builder.</param>
         /// <param name="sticky">
         /// Enables sticky behavior for this event type.
         /// </param>
-        /// <exception cref="InvalidOperationException">
-        /// Thrown if T is an interface.
-        /// </exception>
+        /// <exception cref="InvalidOperationException">Thrown if T is an interface.</exception>
         public static PubSubRegistration<T> RegisterPublisher<T>(this ContainerBuilder builder, bool sticky = false)
             where T : IBaseEvent
         {

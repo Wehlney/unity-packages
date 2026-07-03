@@ -5,31 +5,26 @@ using System.Reflection;
 
 namespace Wehlney.EventBus
 {
-    //Base Record & Base Marker
     /// <summary>
-    /// Root marker interface for the PubSub event system.
-    ///
-    /// This interface is intended strictly as a base contract for
-    /// inheritance and grouping within the PubSub infrastructure.
-    ///
-    /// Do NOT use this interface directly as an event type.
-    /// Always derive a dedicated marker interface or concrete event from it.
+    /// Root marker interface for the event system.
     /// </summary>
+    /// <remarks>
+    /// Use this only as the base contract for inheritance and grouping. Do not use it
+    /// directly as an event route; derive a dedicated marker interface or concrete event.
+    /// </remarks>
     public interface IEventMarker
     {
     };
 
     public interface IBaseEvent : IEventMarker { }
 
-
     /// <summary>
-    /// Abstract base record for all concrete publishable events.
-    ///
-    /// This type exists solely as an inheritance root for the PubSub system.
-    /// It must not be used as a standalone event.
-    ///
-    /// Always create a specific derived record when defining an event.
+    /// Base record for concrete publishable events.
     /// </summary>
+    /// <remarks>
+    /// This is the inheritance root for local event records. Define a specific derived
+    /// record for each event instead of publishing <see cref="LocalEvent"/> directly.
+    /// </remarks>
     public abstract record LocalEvent : IBaseEvent
     {
         public override string ToString()
@@ -58,9 +53,6 @@ namespace Wehlney.EventBus
         }
     }
 
-    // Semantics
     public interface ICommand : IEventMarker { }
     public interface IStateChange : IEventMarker { }
-
-    // Outcome / Result markers
 }

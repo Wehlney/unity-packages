@@ -1,5 +1,3 @@
-// File: Publisher.cs
-
 using System;
 
 namespace Wehlney.EventBus
@@ -12,8 +10,7 @@ namespace Wehlney.EventBus
         {
             _bus = bus ?? throw new ArgumentNullException(nameof(bus));
 
-            // HARD GUARD:
-            // Interfaces are Marker only and shall not be used as Publishers - Use Records instead
+            // Interfaces are marker routes only; publishers must use concrete event records.
             if (typeof(T).IsInterface)
             {
                 throw new InvalidOperationException(

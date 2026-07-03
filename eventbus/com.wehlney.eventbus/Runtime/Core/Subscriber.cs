@@ -1,5 +1,3 @@
-// File: Subscriber.cs
-
 using System;
 
 namespace Wehlney.EventBus
