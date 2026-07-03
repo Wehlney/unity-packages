@@ -6,8 +6,12 @@ using System.Reflection;
 namespace Wehlney.EventBus
 {
     /// <summary>
-    /// Root marker for event contracts. Use a derived marker or concrete event type instead of this interface directly.
+    /// Root marker interface for the event system.
     /// </summary>
+    /// <remarks>
+    /// Use this only as the base contract for inheritance and grouping. Do not use it
+    /// directly as an event route; derive a dedicated marker interface or concrete event.
+    /// </remarks>
     public interface IEventMarker
     {
     };
@@ -17,6 +21,10 @@ namespace Wehlney.EventBus
     /// <summary>
     /// Base record for concrete publishable events.
     /// </summary>
+    /// <remarks>
+    /// This is the inheritance root for local event records. Define a specific derived
+    /// record for each event instead of publishing <see cref="LocalEvent"/> directly.
+    /// </remarks>
     public abstract record LocalEvent : IBaseEvent
     {
         public override string ToString()
